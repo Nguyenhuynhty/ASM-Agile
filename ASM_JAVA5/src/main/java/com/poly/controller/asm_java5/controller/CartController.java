@@ -43,4 +43,12 @@ public class CartController {
         cartService.removeItem(session, itemId);
         return "redirect:/cart";
     }
+
+    @PostMapping("/update")
+    public String updateQuantity(HttpSession session,
+                                 @RequestParam Integer itemId,
+                                 @RequestParam int quantity) {
+        cartService.updateItem(session, itemId, quantity);
+        return "redirect:/cart";
+    }
 }

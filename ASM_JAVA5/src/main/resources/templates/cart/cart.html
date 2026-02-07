@@ -89,10 +89,27 @@
                 th:text="${entry.value.item.itemName}">
             </h3>
 
-            <p class="text-sm text-[#9c5049] dark:text-white/60">
-              Số lượng:
-              <span th:text="${entry.value.quantity}"></span>
-            </p>
+            <form th:action="@{/cart/update}" method="post"
+                  class="flex items-center gap-3 mt-2">
+
+              <input type="hidden" name="itemId" th:value="${entry.key}">
+
+              <button type="submit" name="quantity"
+                      th:value="${entry.value.quantity - 1}"
+                      class="w-8 h-8 flex items-center justify-center bg-gray-200 rounded-full font-bold">
+                −
+              </button>
+
+              <span class="font-bold text-lg"
+                    th:text="${entry.value.quantity}"></span>
+
+              <button type="submit" name="quantity"
+                      th:value="${entry.value.quantity + 1}"
+                      class="w-8 h-8 flex items-center justify-center bg-gray-200 rounded-full font-bold">
+                +
+              </button>
+            </form>
+
 
             <div class="mt-4 flex items-center gap-6">
               <a th:href="@{/cart/remove/{id}(id=${entry.key})}"
@@ -145,11 +162,14 @@
               </div>
             </div>
 
-            <a th:href="@{/checkout}"
-               class="w-full bg-primary text-white py-4 rounded-xl font-black text-lg shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all flex items-center justify-center gap-3">
-              THANH TOÁN
-              <span class="material-symbols-outlined">arrow_forward</span>
-            </a>
+            <form th:action="@{/checkout/confirm}" method="post">
+              <button type="submit"
+                      class="w-full bg-primary text-white py-4 rounded-xl font-black text-lg shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all flex items-center justify-center gap-3">
+                XÁC NHẬN THANH TOÁN
+                <span class="material-symbols-outlined">check_circle</span>
+              </button>
+            </form>
+
           </div>
 
           <div class="bg-[#f4e8e7] dark:bg-white/5 p-4 flex gap-3">

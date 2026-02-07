@@ -1,3 +1,5 @@
+
+
 package com.poly.controller.asm_java5.model;
 
 import com.poly.controller.asm_java5.entity.MenuItem;
@@ -24,7 +26,6 @@ public class CartItem {
         this.quantity = quantity;
     }
 
-    // ✅ THÊM CÁI NÀY
     public double getTotalPrice() {
         return item.getPrice() * quantity;
     }

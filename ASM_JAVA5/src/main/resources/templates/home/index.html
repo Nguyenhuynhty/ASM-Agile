@@ -41,7 +41,7 @@
 
         .slides {
             display: flex;
-            transition: transform 0.6s ease;
+            transition: transform 0.8s ease;
         }
 
         .slide {
@@ -208,46 +208,6 @@
             transition: all 0.3s ease;
         }
     </style>
-
-
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#f2200d",
-                        "background-light": "#fafaf9",
-                        "background-dark": "#1a1a1a",
-                        "accent-yellow": "#f2d824",
-                    },
-                    fontFamily: {
-                        "display": ["Plus Jakarta Sans", "sans-serif"]
-                    },
-                    borderRadius: {
-                        "DEFAULT": "0.5rem",
-                        "lg": "1rem",
-                        "xl": "1.5rem",
-                        "full": "9999px"
-                    },
-                },
-            },
-        }
-    </script>
-    <style>
-        .soft-shadow {
-            box-shadow: 0 10px 30px -10px rgba(242, 32, 13, 0.12);
-        }
-        .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 40px -15px rgba(242, 32, 13, 0.2);
-            transition: all 0.3s ease;
-        }
-    </style>
 </head>
 <body>
 
@@ -321,29 +281,21 @@
                 </span>
                 </div>
 
-                <div style="padding:1rem;">
-                    <!-- NAME -->
-                    <h3 th:text="${item.itemName}"></h3>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <!-- PRICE -->
+                    <span style="font-size:1.5rem; font-weight:900; color:var(--primary);"
+                          th:text="${#numbers.formatDecimal(item.price,0,'COMMA',0,'POINT')} + 'đ'">
+    </span>
 
-                    <!-- DESCRIPTION -->
-                    <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:1rem;"
-                       th:text="${item.description}">
-                    </p>
-
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <!-- PRICE -->
-                        <span style="font-size:1.5rem; font-weight:900; color:var(--primary);"
-                              th:text="${#numbers.formatDecimal(item.price,0,'COMMA',0,'POINT')} + 'đ'">
-                    </span>
-
-                        <!-- ADD TO CART -->
-                        <form th:action="@{/cart/add}" method="post">
-                            <input type="hidden" name="itemId" th:value="${item.itemId}">
-                            <input type="hidden" name="quantity" value="1">
-                            <button class="btn btn-primary" type="submit">+</button>
-                        </form>
-                    </div>
+                    <!-- ADD TO CART (chỉ hiện khi có ảnh) -->
+                    <form th:if="${item.image != null and !#strings.isEmpty(item.image)}"
+                          th:action="@{/cart/add}" method="post">
+                        <input type="hidden" name="itemId" th:value="${item.itemId}">
+                        <input type="hidden" name="quantity" value="1">
+                        <button class="btn btn-primary" type="submit">+</button>
+                    </form>
                 </div>
+
 
             </div>
         </div>
@@ -435,7 +387,7 @@
     function prevSlide() { showSlide(currentSlide - 1); }
 
     // Auto slide (tùy chọn)
-    // setInterval(nextSlide, 5000);
+<!--setInterval(nextSlide, 5000);-->
 </script>
 </body>
 </html>

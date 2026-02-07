@@ -1,10 +1,8 @@
-
-<!--hh-->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+  <meta charset="UTF-8">
+    <title>Chi Tiết </title>
 </head>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
@@ -73,41 +71,71 @@
     <div class="lg:w-1/2 flex flex-col justify-center">
       <div class="space-y-6">
         <div>
-          <h2 class="text-primary font-bold tracking-widest text-sm uppercase mb-2">Signature Burger</h2>
-          <h1 class="text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">Burger Bò Nướng BBQ</h1>
+          <h2 class="text-primary font-bold tracking-widest text-sm uppercase mb-2">Bán Chạy</h2>
+          <h1 class="text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">Burger Bò Phô Mai </h1>
         </div>
         <div class="flex items-center gap-4">
-          <span class="text-3xl font-extrabold text-primary">65.000đ</span>
+          <span class="text-3xl font-extrabold text-primary">55.000đ</span>
           <div class="h-6 w-[1px] bg-gray-300 dark:bg-gray-700"></div>
           <div class="flex items-center gap-1 text-yellow-500">
             <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span>
-            <span class="text-sm font-bold text-gray-700 dark:text-gray-300">4.9 (120+ đánh giá)</span>
+            <span class="text-sm font-bold text-gray-700 dark:text-gray-300">4.7 (110+ đánh giá)</span>
           </div>
         </div>
         <p class="text-gray-600 dark:text-gray-400 text-lg leading-relaxed">
-          Thưởng thức vị bò nướng lửa hồng hòa quyện cùng sốt BBQ đậm đà đặc trưng, hành tây trắng giòn tan và xà lách tươi xanh, tất cả nằm gọn trong lớp bánh mì vừng mềm mịn nướng vàng. Một trải nghiệm ẩm thực bùng nổ hương vị khói.
+          Burger bò phô mai thơm ngon với thịt bò nướng đậm vị, phô mai tan chảy béo ngậy,
+          hòa quyện cùng sốt đặc biệt, tạo nên trải nghiệm ẩm thực hấp dẫn cho mọi bữa ăn.
         </p>
         <div class="pt-6 border-t border-gray-100 dark:border-gray-800 space-y-8">
           <div class="flex flex-col gap-4">
             <span class="font-bold text-sm uppercase tracking-wider text-gray-500">Tùy chọn</span>
             <div class="flex flex-wrap gap-3">
-              <button class="px-5 py-2.5 rounded-full border-2 border-primary bg-primary/5 text-primary font-bold text-sm">Cỡ vừa</button>
-              <button class="px-5 py-2.5 rounded-full border-2 border-gray-200 dark:border-gray-700 hover:border-primary transition-colors font-bold text-sm">Cỡ lớn (+15k)</button>
+              <button
+                      id="size-medium"
+                      data-price="0"
+                      class="size-btn px-5 py-2.5 rounded-full border-2 border-primary bg-primary/5 text-primary font-bold text-sm">
+                Cỡ vừa
+              </button>
+
+              <button
+                      id="size-large"
+                      data-price="20000"
+                      class="size-btn px-5 py-2.5 rounded-full border-2 border-gray-200 dark:border-gray-700 hover:border-primary transition-colors font-bold text-sm">
+                Cỡ lớn (+20k)
+              </button>
             </div>
+
+            <!-- Giá -->
+            <p class="mt-4 text-2xl font-extrabold text-primary">
+              <span id="price">55.000</span>đ
+            </p>
+
           </div>
           <div class="flex flex-col sm:flex-row gap-4 items-center">
             <div class="flex items-center bg-gray-100 dark:bg-gray-800 p-1 rounded-xl h-14">
-              <button class="w-12 h-full flex items-center justify-center hover:bg-white dark:hover:bg-gray-700 rounded-lg transition-all">
-                <span class="material-symbols-outlined">remove</span>
-              </button>
-              <span class="w-12 text-center font-bold text-xl">1</span>
-              <button class="w-12 h-full flex items-center justify-center hover:bg-white dark:hover:bg-gray-700 rounded-lg transition-all">
-                <span class="material-symbols-outlined">add</span>
-              </button>
+
+              <div class="flex items-center gap-2">
+                <button
+                        id="minusBtn"
+                        class="w-12 h-full flex items-center justify-center hover:bg-white dark:hover:bg-gray-700 rounded-lg transition-all">
+                  <span class="material-symbols-outlined">remove</span>
+                </button>
+
+                <span id="quantity" class="w-12 text-center font-bold text-xl">1</span>
+
+                <button
+                        id="plusBtn"
+                        class="w-12 h-full flex items-center justify-center hover:bg-white dark:hover:bg-gray-700 rounded-lg transition-all">
+                  <span class="material-symbols-outlined">add</span>
+                </button>
+              </div>
+
             </div>
             <button class="flex-1 w-full bg-primary hover:bg-primary/90 text-white font-extrabold text-lg py-4 px-8 rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-3 active:scale-[0.98]">
               <span class="material-symbols-outlined">add_shopping_cart</span>
-              Thêm vào giỏ hàng
+              <a th:href="@{/cart}">
+                Thêm vào giỏ hàng</a>
+
             </button>
           </div>
         </div>
@@ -196,6 +224,49 @@
   </section>
 </main>
 
+<script>
+  const basePrice = 55000; // giá cỡ vừa
+  const priceEl = document.getElementById("price");
+  const buttons = document.querySelectorAll(".size-btn");
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      // reset style
+      buttons.forEach(b => {
+        b.classList.remove("border-primary", "bg-primary/5", "text-primary");
+        b.classList.add("border-gray-200");
+      });
+
+      // active button
+      btn.classList.add("border-primary", "bg-primary/5", "text-primary");
+
+      // update price
+      const extra = parseInt(btn.dataset.price);
+      const newPrice = basePrice + extra;
+      priceEl.textContent = newPrice.toLocaleString("vi-VN");
+    });
+  });
+</script>
+
+<script>
+  const minusBtn = document.getElementById("minusBtn");
+  const plusBtn = document.getElementById("plusBtn");
+  const quantityEl = document.getElementById("quantity");
+
+  let quantity = 1;
+
+  plusBtn.addEventListener("click", () => {
+    quantity++;
+    quantityEl.textContent = quantity;
+  });
+
+  minusBtn.addEventListener("click", () => {
+    if (quantity > 1) {
+      quantity--;
+      quantityEl.textContent = quantity;
+    }
+  });
+</script>
 
 </body>
 </html>

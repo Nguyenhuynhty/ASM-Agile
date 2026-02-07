@@ -51,4 +51,17 @@ public class CartService {
                 .mapToDouble(CartItem::getTotalPrice)
                 .sum();
     }
+
+    public void updateItem(HttpSession session, Integer itemId, int quantity) {
+        Map<Integer, CartItem> cart = getCart(session);
+
+        if (cart.containsKey(itemId)) {
+            if (quantity <= 0) {
+                cart.remove(itemId);
+            } else {
+                cart.get(itemId).setQuantity(quantity);
+            }
+        }
+    }
+
 }
