@@ -45,8 +45,43 @@ public class ProductController {
     public String Khoai_Tay_Chien() {
         return "product/Khoai_Tay_Chien";
     }
+    @GetMapping("/Ga_Ran_Truyen_Thong")
+    public String Ga_Ran_Truyen_Thong() {
+        return "product/Ga_Ran_Truyen_Thong";
+    }
 
+    @GetMapping("/ga-ran-cay-phomai")
+    public String ga_ran_cay_phomai() {
+        return "product/ga-ran-cay-phomai";
+    }
 
+    @GetMapping("/ga-ran-BBQ")
+    public String ga_ran_BBQ() {
+        return "product/ga-ran-BBQ";
+    }
 
+    @GetMapping("/ga-ran-tieu-den")
+    public String ga_ran_tieu_den() {
+        return "product/ga-ran-tieu-den";
+    }
 
+    @GetMapping("/ga-ran-mat-ong")
+    public String ga_ran_mat_ong() {
+        return "product/ga-ran-mat-ong";
+    }
+
+    @GetMapping("/Burger_Bo_Pho_Mai")
+    public String Burger_Bo_Pho_Mai() {
+        return "product/Burger_Bo_Pho_Mai";
+    }
+
+    @GetMapping("/Burger_Ga_Gion_Cay")
+    public String Burger_Ga_Gion_Cay() {
+        return "product/Burger_Ga_Gion_Cay";
+    }
+
+    @GetMapping("/Burger_dui_ga_nuong")
+    public String Burger_dui_ga_nuong() {
+        return "product/Burger_dui_ga_nuong";
+    }
 }

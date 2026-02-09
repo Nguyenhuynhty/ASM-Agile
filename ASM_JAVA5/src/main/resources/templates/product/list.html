@@ -73,15 +73,36 @@
                 <button class="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-bold whitespace-nowrap">
                     Tất cả
                 </button>
-                <button class="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-xs font-semibold whitespace-nowrap hover:bg-gray-200 transition-colors">
-                    Gà Rán <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
-                </button>
-                <button class="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-xs font-semibold whitespace-nowrap hover:bg-gray-200 transition-colors">
-                    Burger <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
-                </button>
-                <button class="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-xs font-semibold whitespace-nowrap hover:bg-gray-200 transition-colors">
-                    Pizza <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
-                </button>
+                <!-- Gà Rán -->
+                <a th:href="@{/menu/ga-ran}"
+                   class="flex items-center gap-1.5 px-4 py-1.5 rounded-full
+              bg-gray-100 dark:bg-gray-800 text-xs font-semibold hover:bg-gray-200">
+                    Gà Rán
+                    <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+                </a>
+                <!-- Burger -->
+                <a th:href="@{/menu/burger}"
+                   class="flex items-center gap-1.5 px-4 py-1.5 rounded-full
+              bg-gray-100 dark:bg-gray-800 text-xs font-semibold hover:bg-gray-200">
+                    Burger
+                    <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+                </a>
+<!--                Pizza-->
+                <a th:href="@{/menu/pizza}"
+                   class="flex items-center gap-1.5 px-4 py-1.5 rounded-full
+              bg-gray-100 dark:bg-gray-800 text-xs font-semibold hover:bg-gray-200">
+                    Pizza
+                    <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+                </a>
+<!--                <button class="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-xs font-semibold whitespace-nowrap hover:bg-gray-200 transition-colors">-->
+<!--                    Gà Rán <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>-->
+<!--                </button>-->
+<!--                <button class="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-xs font-semibold whitespace-nowrap hover:bg-gray-200 transition-colors">-->
+<!--                    Burger <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>-->
+<!--                </button>-->
+<!--                <button class="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-xs font-semibold whitespace-nowrap hover:bg-gray-200 transition-colors">-->
+<!--                    Pizza <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>-->
+<!--                </button>-->
             </div>
             <div class="hidden sm:flex items-center gap-2">
                 <span class="text-xs font-medium text-gray-500">Sắp xếp:</span>
@@ -103,7 +124,7 @@
             <div class="group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700">
                 <div class="relative h-48 w-full overflow-hidden">
                     <div class="absolute top-3 left-3 z-10 bg-accent-yellow text-gray-900 text-[10px] font-black px-2 py-1 rounded-lg uppercase shadow-sm">Hot</div>
-                    <img alt="Gà Rán Giòn Cay" class="h-full w-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArC5Xoq-WJJeCjTmyKD_f6gIuxZbO_vmsn4sLUXtHDb6mFgqB2k_SQAbflLjzcnN1r_U6egNMZAYD9mQIQ5DRNP5djOC218jNCb78DOtdTCBdEjawJd5hI001-K2mDnquVavq8yQfDV1FoLg6KavOb2gx6Jo6P4I5pKBED20NG8Bt9t7yoIZ1HqXY8KymtlcyMJjgd0vwY4bREJ8Ui6F-IUd9RfYfURoJ_NDqedHHw8Ok7QeKL7Ro_aYihz24cMD13MHTAn04N4sxJ"/>
+                    <img alt="Gà Rán Giòn Cay" class="h-full w-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDLOQpqkbtrn40akOSPzkXf2tZb53BIGUI5Q&s"/>
                 </div>
                 <div class="p-4">
                     <h3 class="font-extrabold text-lg leading-tight mb-1">Gà Rán Giòn Cay</h3>
