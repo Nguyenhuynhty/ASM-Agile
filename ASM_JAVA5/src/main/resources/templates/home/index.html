@@ -314,7 +314,7 @@
         <div class="combo-grid">
             <!-- Combo lớn -->
             <div class="combo-large soft-shadow">
-                <div class="bg-cover" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuAVVrIePe7HaSvjhW-Qv2Lb5Xs329EXSspcitu1vGF9W_4tyEr6l1dikfFhwiC0Xu44Ahka6I55BUzkuaLzXH7OlrgHygZKUOzYbh0bKfI7dH_FixsUByaT541wII-nQ74NFmJgP6V-XB931bduQ-F3liKmGiGBQbpd4naGYGg7GOCsWYfItiSvp-x0dd4_ayW7smF-GGj3yKi0Rohgl_6iFq-Jil3KIjTISJF_nQZzxC86VLP7itSVKpHlHcE6g4oNdgjAVMlXn4vd');"></div>
+                <div class="bg-cover" style="background-image:url('https://static.kfcvietnam.com.vn/images/items/lg/HDE_RON_RANG.jpg?v=3rGbxL');"></div>
                 <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.4), transparent);"></div>
                 <div style="position:absolute; top:2rem; left:2rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
                     <span class="badge" style="background:var(--primary); color:white;">Bestseller</span>
@@ -328,7 +328,15 @@
                             <p style="font-size:0.75rem; opacity:0.7; font-weight:bold; text-transform:uppercase; margin-bottom:0.25rem;">Chỉ với</p>
                             <span style="font-size:2.25rem; font-weight:900; color:var(--accent-yellow);">499.000đ</span>
                         </div>
-                        <button class="btn btn-primary" style="flex:1; min-width:180px; box-shadow:0 10px 20px -5px rgba(242,32,13,0.3);">Đặt ngay <span>🛒</span></button>
+                        <form th:action="@{/cart/add}" method="post">
+                            <input type="hidden" name="itemId" value="1">
+                            <input type="hidden" name="quantity" value="1">
+
+                            <button type="submit" class="btn btn-primary">
+                                Thêm vào giỏ hàng 🛒
+                            </button>
+                        </form>
+
                     </div>
                 </div>
             </div>
@@ -348,7 +356,13 @@
                         </div>
                         <h3 style="font-size:1.5rem; font-weight:900; margin:0.5rem 0; text-shadow:0 2px 4px rgba(0,0,0,0.4);">Combo Sinh Viên</h3>
                         <p style="font-weight:bold; opacity:0.9; margin-bottom:1.5rem;">Nạp năng lượng, bùng nổ đam mê!</p>
+                        <form th:action="@{/cart/add}" method="post">
+                        <input type="hidden" name="itemId" value="1">
+                        <input type="hidden" name="quantity" value="1">
+
                         <button class="btn" style="background:white; color:var(--primary);">Đặt ngay <span>⚡</span></button>
+                    </form>
+
                     </div>
                 </div>
 
