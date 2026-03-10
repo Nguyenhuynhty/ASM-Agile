@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ hàng</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f5f5f5;
+        }
+        h1{
+            text-align: center;
+        }
+        .cart-container{
+            width: 80%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .product{
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+        }
+        .product img{
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 20px;
+        }
+        .product-info{
+            flex: 1;
+        }
+        .price{
+            color: red;
+            font-weight: bold;
+        }
+        .total{
+            text-align: right;
+            font-size: 20px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        button{
+            padding: 10px 20px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            float: right;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="cart-container">
+    <h1>🛒 Giỏ hàng của bạn</h1>
+
+    <!-- Bưởi da xanh -->
+    <div class="product">
+        <img src="https://cafedidong.vn/wp-content/uploads/2019/01/CAFEDIDONG-BUOI-DA-XANH-RUOT-TRANG-1-scaled.jpg" alt="Bưởi da xanh">
+        <div class="product-info">
+            <h3>Bưởi da xanh ruột trắng</h3>
+            <p>Sản phẩm tươi ngon, giàu vitamin C</p>
+            <p class="price">80.000đ</p>
+        </div>
+        <input type="number" value="1" min="1">
+    </div>
+
+    <!-- Nho đen -->
+    <div class="product">
+        <img src="https://www.conngongvang.com/wp-content/uploads/2019/01/nho_den_ninh_thuan.jpg" alt="Nho đen">
+        <div class="product-info">
+            <h3>Nho đen hữu cơ Ninh Thuận</h3>
+            <p>Ngọt tự nhiên, tốt cho tim mạch</p>
+            <p class="price">120.000đ</p>
+        </div>
+        <input type="number" value="1" min="1">
+    </div>
+
+    <!-- Cam -->
+    <div class="product">
+        <img src="https://suckhoedoisong.qltns.mediacdn.vn/Images/thanhloan/2016/06/05/tac-dung-cua-qua-cam-2.jpg" alt="Cam">
+        <div class="product-info">
+            <h3>Cam tươi</h3>
+            <p>Giàu vitamin C, tăng đề kháng</p>
+            <p class="price">60.000đ</p>
+        </div>
+        <input type="number" value="1" min="1">
+    </div>
+
+    <div class="total">
+        Tổng tiền: 260.000đ
+    </div>
+
+    <button>Thanh toán</button>
+</div>
+
+</body>
+</html>
